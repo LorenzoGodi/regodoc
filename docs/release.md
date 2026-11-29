@@ -45,6 +45,17 @@ python3 -m venv .venv-build
 .venv-build/bin/python tools/build_release.py --out dist --check
 ```
 
+`tools/build_release.py` vuole un `python3` di almeno 3.10: con 3.9 si ferma subito, alla
+prima annotazione `str | None`, con un `TypeError`, prima di costruire qualunque cosa. Il
+motore vuole 3.12, ma per costruirlo basta 3.10. Su un Mac il `python3` di sistema è 3.9.6;
+l'ambiente di costruzione si crea allora con l'interprete di Homebrew:
+
+```sh
+/opt/homebrew/bin/python3.12 -m venv .venv-build
+```
+
+I due comandi che seguono restano gli stessi, perché usano l'interprete di `.venv-build`.
+
 ## Il rilascio
 
 Lo fa Lorenzo, a mano; la versione non va su PyPI.
